@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio — Renz Angelo T. Quiriones</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#07070c" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css?v=20261212" />
+    <link rel="stylesheet" href="css/studio.css?v=20261212" />
+
+    <script>
+      document.documentElement.classList.add("js");
+      if (new URLSearchParams(window.location.search).has("embed")) {
+        document.documentElement.classList.add("is-embedded");
+      }
+    </script>
+  </head>
+
+  <body class="studio">
+    <a class="skip-link" href="#studio-main">Skip to editor</a>
+
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-orb ambient-orb--blue"></span>
+      <span class="ambient-orb ambient-orb--violet"></span>
+      <span class="ambient-orb ambient-orb--cyan"></span>
+    </div>
+
+    <header class="studio-header">
+      <a class="studio-brand" href="index.html" aria-label="Back to the portfolio">
+        <span class="studio-mark" aria-hidden="true">RQ</span>
+        <span class="studio-brand-text">
+          <strong>Studio</strong>
+          <small>Content desk / local</small>
+        </span>
+      </a>
+
+      <div class="studio-header-center" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="studio-actions">
+        <span class="save-status" id="save-status">Published content</span>
+        <a class="btn btn-ghost btn-small studio-action-hide" href="index.html" target="_blank" rel="noopener">
+          View site ↗
+        </a>
+        <a class="btn btn-ghost btn-small" href="index.html?preview=1" target="_blank" rel="noopener">
+          Preview draft ↗
+        </a>
+        <button class="btn btn-primary" id="save-btn" type="button">Save changes</button>
+        <a class="btn btn-ghost btn-small studio-close" id="studio-close" href="index.html">
+          Close <span aria-hidden="true">×</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="studio-shell">
+      <aside class="studio-sidebar">
+        <p class="studio-sidebar-label">Workspace</p>
+
+        <nav class="studio-tabs" aria-label="Studio sections">
+          <button class="studio-tab is-active" type="button" data-tab="profile">
+            <span>01</span>Profile
+          </button>
+          <button class="studio-tab" type="button" data-tab="projects">
+            <span>02</span>Projects
+          </button>
+          <button class="studio-tab" type="button" data-tab="artworks">
+            <span>03</span>Artworks
+          </button>
+          <button class="studio-tab" type="button" data-tab="toolkit">
+            <span>04</span>Toolkit
+          </button>
+          <button class="studio-tab" type="button" data-tab="contact">
+            <span>05</span>Contact
+          </button>
+          <button class="studio-tab" type="button" data-tab="publish">
+            <span>06</span>Publish
+          </button>
+        </nav>
+
+        <div class="studio-sidebar-note">
+          <span class="studio-local-badge"><span class="status-dot" aria-hidden="true"></span> Local workspace</span>
+          <p>Changes save in this browser only.</p>
+          <p>Export <code>content.js</code> to update the live site.</p>
+        </div>
+      </aside>
+
+      <main class="studio-main" id="studio-main">
+        <div class="studio-banner">
+          <span class="banner-dot" aria-hidden="true"></span>
+          <p>
+            <strong>Local editor.</strong> Nothing is published automatically. Save here, then
+            export <code>content.js</code> and replace <code>data/content.js</code>.
+            <button class="text-link" type="button" data-tab-link="publish">
+              Read the publish guide →
+            </button>
+          </p>
+        </div>
+
+        <!-- PROFILE -->
+        <section class="panel is-active" data-panel="profile" aria-labelledby="panel-profile-title">
+          <div class="panel-head">
+            <p class="eyebrow">01 / Profile</p>
+            <h1 id="panel-profile-title">Identity <em>&amp; intro</em></h1>
+            <p class="panel-lede">
+              The name, course details, portrait, and introduction used across the portfolio.
+            </p>
+          </div>
+
+          <div class="card checklist-card">
+            <div class="card-head">
+              <h2>Content still to fill</h2>
+              <span class="card-meta" id="checklist-summary"></span>
+            </div>
+            <ul class="checklist" id="checklist"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Portrait</h2>
+              <p>Replace the profile photo. Uploads are optimised automatically.</p>
+            </div>
+            <div id="profile-photo-field"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Identity</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Full name</span>
+                <input type="text" data-bind="profile.name" autocomplete="name" />
+              </label>
+              <label class="field">
+                <span>Location</span>
+                <input type="text" data-bind="profile.location" autocomplete="address-level2" />
+              </label>
+              <label class="field">
+                <span>Course (full)</span>
+                <input type="text" data-bind="profile.course" />
+              </label>
+              <label class="field">
+                <span>Course (short)</span>
+                <input type="text" data-bind="profile.courseShort" />
+              </label>
+              <label class="field">
+                <span>Year</span>
+                <input type="text" data-bind="profile.year" />
+              </label>
+              <label class="field">
+                <span>University</span>
+                <input type="text" data-bind="profile.school" />
+              </label>
+              <label class="field">
+                <span>University (short)</span>
+                <input type="text" data-bind="profile.schoolShort" />
+              </label>
+              <label class="field">
+                <span>Photo alt text</span>
+                <input type="text" data-bind="profile.photoAlt" />
+                <small>Describe the portrait for screen readers.</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Introduction</h2>
+              <p>Write in your own voice. Empty fields are hidden on the public site.</p>
+            </div>
+            <div class="field-stack">
+              <label class="field">
+                <span>Short introduction</span>
+                <textarea rows="4" data-bind="profile.intro"></textarea>
+                <small>Appears in the hero and as the lead statement in About.</small>
+              </label>
+              <label class="field">
+                <span>Longer biography (optional)</span>
+                <textarea
+                  rows="8"
+                  data-bind="profile.bio"
+                  placeholder="Write your own biography here."
+                ></textarea>
+                <small>Leave blank until you have your own text — it is hidden when empty.</small>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="panel" data-panel="projects" aria-labelledby="panel-projects-title">
+          <div class="panel-head">
+            <p class="eyebrow">02 / Selected works</p>
+            <h1 id="panel-projects-title">Projects</h1>
+            <p class="panel-lede">
+              Add, edit, reorder, or remove project entries. Titles, descriptions, tools, years,
+              and categories are all editable.
+            </p>
+          </div>
+
+          <div class="panel-toolbar">
+            <span class="card-meta" id="projects-count">0 projects</span>
+            <button class="btn btn-primary btn-small" type="button" data-add="projects">
+              + Add project
+            </button>
+          </div>
+
+          <div id="projects-list"></div>
+        </section>
+
+        <!-- ARTWORKS -->
+        <section class="panel" data-panel="artworks" aria-labelledby="panel-artworks-title">
+          <div class="panel-head">
+            <p class="eyebrow">03 / Artwork archive</p>
+            <h1 id="panel-artworks-title">Artworks</h1>
+            <p class="panel-lede">
+              Build the drawing and mixed-media archive. Click any image on the site to open the
+              full-size viewer.
+            </p>
+          </div>
+
+          <div class="panel-toolbar">
+            <span class="card-meta" id="artworks-count">0 artworks</span>
+            <button class="btn btn-primary btn-small" type="button" data-add="artworks">
+              + Add artwork
+            </button>
+          </div>
+
+          <div id="artworks-list"></div>
+        </section>
+
+        <!-- TOOLKIT -->
+        <section class="panel" data-panel="toolkit" aria-labelledby="panel-toolkit-title">
+          <div class="panel-head">
+            <p class="eyebrow">04 / Skills &amp; tools</p>
+            <h1 id="panel-toolkit-title">The toolkit</h1>
+            <p class="panel-lede">
+              Keep the list honest. Add only disciplines and software you actually use in the work
+              shown here. No proficiency ratings are displayed.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Disciplines</h2>
+              <button class="btn btn-ghost btn-small" type="button" data-add="disciplines">
+                + Add discipline
+              </button>
+            </div>
+            <div id="disciplines-editor"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Software</h2>
+              <button class="btn btn-ghost btn-small" type="button" data-add="tools">
+                + Add software
+              </button>
+            </div>
+            <div id="tools-editor"></div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="panel" data-panel="contact" aria-labelledby="panel-contact-title">
+          <div class="panel-head">
+            <p class="eyebrow">05 / Contact</p>
+            <h1 id="panel-contact-title">Contact</h1>
+            <p class="panel-lede">
+              Add your own email and social accounts. Nothing is invented for you — empty fields are
+              hidden or shown as a quiet status line.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Email</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Email address</span>
+                <input type="email" data-bind="contact.email" placeholder="you@example.com" />
+                <small>Used for the public mailto link.</small>
+              </label>
+              <label class="field">
+                <span>Short note (optional)</span>
+                <input type="text" data-bind="contact.note" placeholder="A short line about inquiries." />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Social &amp; contact links</h2>
+              <button class="btn btn-ghost btn-small" type="button" data-add="links">
+                + Add link
+              </button>
+            </div>
+            <p class="hint">Only add accounts you own. The public list is hidden when empty.</p>
+            <div id="contact-links-editor"></div>
+          </div>
+        </section>
+
+        <!-- PUBLISH -->
+        <section class="panel" data-panel="publish" aria-labelledby="panel-publish-title">
+          <div class="panel-head">
+            <p class="eyebrow">06 / Publish</p>
+            <h1 id="panel-publish-title">Export <em>&amp; publish</em></h1>
+            <p class="panel-lede">
+              GitHub Pages is static hosting. This editor saves a draft in your browser; publishing
+              means exporting the content file and committing it to the site.
+            </p>
+          </div>
+
+          <div class="card" id="publish-summary"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Export &amp; publish</h2>
+              <p>Save a copy of the content, then replace the file in your project.</p>
+            </div>
+            <div class="button-row">
+              <button class="btn btn-primary" id="export-js" type="button">
+                Download content.js
+              </button>
+              <button class="btn btn-ghost" id="save-file" type="button">
+                Save content.js to file…
+              </button>
+              <button class="btn btn-ghost" id="export-json" type="button">
+                Download JSON backup
+              </button>
+              <button class="btn btn-ghost" id="import-json" type="button">
+                Import backup
+              </button>
+              <input
+                type="file"
+                id="import-file"
+                accept=".json,.js,application/json,text/javascript"
+                hidden
+              />
+            </div>
+
+            <ol class="steps">
+              <li><strong>Save changes</strong> in this browser (the button in the header).</li>
+              <li><strong>Download content.js</strong> using the button above.</li>
+              <li>Replace <code>data/content.js</code> in your portfolio folder with the download.</li>
+              <li>Commit and push the change to your GitHub Pages repository.</li>
+              <li>
+                For large images, copy the file into <code>assets/img/</code> and enter its path in
+                the image field instead of uploading it.
+              </li>
+            </ol>
+
+            <div class="callout">
+              <strong>Static hosting, honestly:</strong> this Studio cannot write to the live site
+              and does not provide shared logins or cloud storage. Uploaded images are embedded as
+              data URLs in <code>content.js</code>; for a large archive, use image paths and commit
+              the files. Never put passwords, API keys, or private data in this file.
+            </div>
+          </div>
+
+          <div class="card card--danger">
+            <div class="card-head">
+              <h2>Reset</h2>
+              <p>These actions only affect the draft stored in this browser.</p>
+            </div>
+            <div class="button-row">
+              <button class="btn btn-ghost" id="reset-published" type="button">
+                Load published content
+              </button>
+              <button class="btn btn-danger" id="clear-draft" type="button">
+                Clear local draft
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data/content.js"></script>
+    <script src="js/studio.js?v=20261212"></script>
+  </body>
+</html>
